@@ -13,5 +13,19 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Versions backups (optional - remove if you want to track these)
-# zava-storefront/versions/
+# Version backups (keep locally, not in repo)
+zava-storefront/versions/
+zava-storefront/hero/
+zava-storefront/products/
+
+# Non-winter seasonal images
+zava-storefront/images/hero/summer-*.png
+zava-storefront/images/hero/game-*.png
+zava-storefront/images/hero/spring-*.png
+zava-storefront/images/hero/fall-*.png
+
+# Demo files
+*.pdf
+*.csv
+demo-script*.md
+demoscript.txt
