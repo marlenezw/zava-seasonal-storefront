@@ -211,7 +211,7 @@ def run_seasonal_update(season: str, theme_keywords: str = None) -> dict:
     Returns:
         dict with results of each step
     """
-    from image_gen import generate_hero_image, generate_seasonal_product_images
+    from .image_gen import generate_hero_image, generate_seasonal_product_images
     
     results = {
         "season": season,
