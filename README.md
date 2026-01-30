@@ -2,9 +2,9 @@
 
 A dynamic e-commerce storefront for **Zava**, a premium smart fiber athletic wear brand. The storefront automatically updates based on seasonal themes using AI-generated hero banners and product images.
 
-## 🎯 Features
+## Features
 
-- **Seasonal Updates** - Automatically switch between Winter, Spring, Summer, Fall themes
+- **Seasonal Updates** - Intelligently switch between Winter, Spring, Summer, Fall themes
 - **AI-Generated Images** - Hero banners and product images generated with Azure OpenAI
 - **Brand Consistent** - All updates follow Zava brand guidelines
 - **Version Backups** - Each seasonal update is automatically saved
@@ -55,7 +55,7 @@ python .github/skills/seasonal-changes/agent.py "Winter 2026"
 └── requirements.txt               # Python dependencies
 ```
 
-## 🎨 Seasonal Themes
+## Seasonal Themes
 
 | Season | Accent Color | Products |
 |--------|--------------|----------|
@@ -64,29 +64,25 @@ python .github/skills/seasonal-changes/agent.py "Winter 2026"
 | Summer | Warm Orange `#FFB347` | Tee, Shorts, Running Shoes |
 | Fall | Warm Tan `#D4A574` | Hoodie, Thermal Jacket, Backpack |
 
-## 🛠️ How It Works
+## How It Works
 
-1. **Marketing requests a seasonal update** (e.g., "Switch to Winter 2026")
+1. **A user asks for clothing from a different season or marketing requests a seasonal update** (e.g., "Switch to Winter 2026")
 2. **Agent selects seasonal accent color** from predefined palette
-3. **Agent picks appropriate products** for the season
-4. **AI generates hero banner** - abstract tech design with seasonal colors (no humans/text)
+3. **Agent picks appropriate products** for the season (prioritizes based on sales popularity) 
+4. **AI generates hero banner** - abstract tech design with seasonal colors
 5. **AI regenerates product images** - with matching accent color (skips existing)
 6. **Config is updated** - seasonal-config.json with new settings
 7. **Version is saved** - backup to versions/ folder
 
-## 🏷️ Brand Guidelines
+## Brand Guidelines
 
 - **Tagline**: "Go Ahead"
 - **Colors**: Black `#0A0C0C`, Slate `#183D4C`, Light Blue `#9EC9D9`
 - **Style**: Premium, tech-forward, athletic
-- **Hero images**: Abstract designs only - NO humans, NO text
 
-## 📋 Requirements
+## Requirements
 
 - Python 3.10+
 - Azure OpenAI access (for image generation)
 - Dependencies: `pip install -r requirements.txt`
 
-## 📄 License
-
-Proprietary - Zava Athletics
