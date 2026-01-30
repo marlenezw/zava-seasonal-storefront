@@ -1,6 +1,6 @@
 # Seasonal Design Trends - Summer 2026
 
-Generated: 2026-01-30 09:36
+Generated: 2026-01-30 20:56
 
 ## Seasonal Accent Color
 **#FFD700** - Selected to complement Zava brand colors while evoking the seasonal mood.
@@ -21,7 +21,8 @@ Generated: 2026-01-30 09:36
 ### Design Direction
 - Hero banner features dynamic summer athletic imagery
 - Accent color (#FFD700) used for rim lighting and tech glow effects
-- Products highlighted: Pro Performance Tee, Endurance Cycling Shorts, Lightweight Running Shoes
+- Hero products: Summer Pro Performance Tee, Endurance Cycling Shorts, Lightweight Running Shoes
+- Highlight products: Summer Pro Performance Tee, Endurance Cycling Shorts, Lightweight Running Shoes, Team Sports Backpack, All-Weather Base Layer, Corporate Training Hoodie
 
 
 ## Application
