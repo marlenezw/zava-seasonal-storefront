@@ -173,6 +173,9 @@ The website CSS uses consistent brand colors in `:root` variables:
 **Inputs:**
 - `.github/zava-brand-guide.md` - Brand guidelines
 - `zava-storefront/data/products.json` - Product catalog
+
+**In this skill folder:**
+- `agent.py` - Main seasonal update script
 - `image_gen.py` - Image generation functions
 
 **Outputs:**
