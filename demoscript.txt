@@ -1,0 +1,244 @@
+11th Dec 2025 (Bengaluru) & 12th Dec 2025 (Mumbai) | Time limit: 5 min
+
+Feature Highlights (From Universe’25 + Ignite’25)
+
+Copilot on GitHub:
+
+· Agents Panel
+
+· Agent HQ with all agent tasks
+
+o Progress of the task
+
+o Steering a session
+
+· Agentic Code Review
+
+· Copilot Autofix for issues raised by Microsoft Defender for Cloud
+
+Copilot in VSCode:
+
+· Plan agent
+
+· Agent Sessions view
+
+o Local chat agent
+
+o Cloud Agent
+
+o CLI Agent
+
+Demo Outline · Start a new task from the Agents panel on GitHub (instead of logging an issue or a todo, just get the agent to make a start)
+
+· Go to Agent HQ and show all the agent sessions for the repo including in-progress ones and completed ones
+
+· Open in-progress session, add a steering prompt to adjust the flow of the agent while it is working.
+
+· Show triggering Copilot Coding Agent (async on GitHub) multiple times to give 3 different version of a potential UI change, then show the results from a version that had been previously triggered and completed.
+
+· Open a completed agent session, show corresponding PR in the PR view. Quickly scroll through review comments by Code Review
+
+· Switch to Security tab on the repo and show multiple security issues raised by Microsoft Defender. Assign them all to Copilot Autofix.
+
+
+· Open PR of completed session in VS Code. Use local VS Code agent mode to iterate on some changes
+
+· In VS Code mission control, show local agent session alongside cloud agent, and CLI sessions
+
+· Use VS Code plan mode to create a plan to implement a customer feature, iterate with questions and create a spec
+
+· From a created spec – hand that off to Copilot CLI to implement in the background Finish with showing an implementation of the original ask that we started the demo with – due to timing this will be pre-created.
+
+
+A few weeks ago, at GitHub Universe, we announced AgentHQ – an agentic platform that unites every agent, making them native to the GitHub flow you already work with. Let me show you a demo of what this looks like.
+I have a demo app that’s a storefront selling
+
+some nostalgic toys which might have been
+
+common in our households.
+
+
+I hope you can see them, at least here on the
+
+screen However, it doesn’t have any search or filter options. I want to add that functionality to the app. Here is the code repo on GitHub. With the new Agents Panel, I can now kick off an agentic task from anywhere on GitHub by just describing the task I want it to work on and delegating it to the Copilot Coding Agent.
+Copilot starts working in the background.
+
+
+I can assign a task to Copilot from anywhere I
+
+work – on GitHub.com, from VS Code, in the CLI
+
+or even on my Mobile. 
+While I was working across multiple repositories
+
+and tasks, I have delegated many tasks to
+
+Copilot.
+
+
+Now, I can see all my agent sessions, both
+
+ongoing and completed ones, in a single mission
+
+control view.
+I can also create new tasks from right here in
+
+mission control, while using Custom Agents that
+
+I created, or even use partner built custom
+
+agents. These custom agents are domain
+
+experts that extend the Copilot Coding Agent
+
+across your tools and workflows.
+
+Let’s dive into the agent session that I just
+
+kicked off and see what Copilot is working on.
+
+
+I can see Copilot’s progress on the left as it is
+
+working through my task, along with the draft PR
+
+on the right.
+
+
+As a developer, I am in control – which means I
+
+can even steer an ongoing session midway to
+
+have Copilot work in a slightly different
+
+direction.
+
+
+This is going to take a few minutes, so I’ll let
+
+Copilot continue working on it.
+
+Meanwhile, here is another agent session for the
+
+same feature I had kicked off earlier.
+
+
+Hey look – there’s also screenshots! Thanks to
+
+the Playwright MCP.
+
+I can look at the files it has changed on the PR
+
+here and ask it to make any changes if needed
+
+Amidst all of this, I can also switch to Copilot Chat from right here if I want to ask it something. Copilot provides me a choice of various models from different providers. But that’s not it – I can even bring in my own models from Microsoft Foundry!
+I have a few models that I have deployed on Microsoft Foundry, including a fine-tuned model.
+
+I have brought in all these models to Copilot by
+
+connecting them to my Foundry deployments.
+
+
+I can now use these models directly in Copilot
+
+Chat, or even in VS Code.
+
+Here is one of my models on Foundry, which I have fine-tuned to converse like a dev in Bengaluru and I’ll ask it to explain me something in simple terms. Sounds pretty accurate, isn’t it?
+
+Speaking of errors and apps, I had created a PR
+
+to implement a product detail page in the app.
+
+
+I can see that Copilot has reviewed my PR and
+
+generated a few comments.
+
+
+Let’s look at a few of them, like..
+
+
+this one that mentions DB connection pool
+
+exhaustion, or this one addressing type safety.
+
+
+This is the new agentic Copilot Code Review,
+
+which combines LLM detections, tool calling
+
+and deterministic scans helping you with
+
+smarter reviews.
+
+
+Not just that – I can ask Copilot to implement all
+
+the suggestions for me in a single PR, which will
+
+kick off an agentic task for me.
+
+We all know how important security is. Thankfully, I am also a security admin for this org on GitHub. With the new integration between Microsoft Defender for Cloud and GitHub Advanced Security, I can now specifically filter for runtime risk issues in production that have been identified by Defender. A campaign to address these alerts was created, and I can see some of them in our repo as well. Copilot can also help me in fixing security issues. I can select all of these and assign it to Copilot Autofix agent, which will kick off an agentic task to fix all these alerts in a single PR for me.
+
+Alright, while all these different agents are working in the background on various tasks, I’ll also write some code myself. Here is the search and filtering feature we were looking at earlier. I want to make some more changes to this. I can continue iterating on this by opening this directly within my VS Code. I can checkout the branch or directly apply the changes and continue working.
+
+I’ll go to Copilot in VS Code, use the Agent Mode
+
+and ask it to make a change for me – using my
+
+model from Foundry.
+
+Just like on GitHub.com, I have a mission control view within VS Code as well in Agent Sessions, where I can see all my agent sessions - locally in agent mode, on the cloud, and from the CLI.
+I want to build another feature for creating a
+
+bundle of toys and gifting them as a playbox. I
+
+need to plan how to go about implementing it.
+
+
+With the new Plan agent in VS Code, I can ask
+
+Copilot to generate a plan for the feature and
+
+keep iterating on it with clarifications until I feel
+
+confident about it.
+
+
+Here’s a plan I had created earlier.
+
+Once I am ready, I can start working on coding
+
+this.
+
+
+Or..I can hand it off to an agent to help me
+
+implement the plan.
+
+
+In this case, I’d like to hand it off to my Copilot
+
+CLI agent to work on this task in the background. Those were a bunch of tasks that we delegated
+
+to Copilot from GitHub.com, VS Code, and even
+
+CLI.
+
+
+Once all of them complete, let’s see how our
+
+app would look.
+
+
+That looks better!
+
+In the past few minutes,
+
+
+we went from an idea,
+
+
+coded it with Copilot agents in the cloud, in VS
+
+Code, and even the CLI,had that code reviewed with the Copilot Code Review agent, and implemented fixes for security issues with Copilot Autofix. All of this, while having a clear view of all our agents and the ability to steer them through our mission control view on GitHub.com, or in VS Code. And that is, AgentHQ.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect fill="#183D4C" width="800" height="800"/>
+  <path d="M320 200 L360 200 L370 480 L430 480 L440 200 L480 200 L490 520 L310 520 Z" fill="#0A0C0C" stroke="#9EC9D9" stroke-width="3"/>
+  <path d="M310 520 L280 500 L260 280 L320 200" fill="#0A0C0C" stroke="#9EC9D9" stroke-width="3"/>
+  <path d="M490 520 L520 500 L540 280 L480 200" fill="#0A0C0C" stroke="#9EC9D9" stroke-width="3"/>
+  <ellipse cx="400" cy="170" rx="50" ry="25" fill="#0A0C0C" stroke="#9EC9D9" stroke-width="3"/>
+  <text x="400" y="620" text-anchor="middle" font-family="system-ui" font-size="28" fill="#9EC9D9">Pro Performance Tee</text>
+  <text x="400" y="660" text-anchor="middle" font-family="system-ui" font-size="22" fill="#9EC9D9" opacity="0.7">$28</text>
+</svg>

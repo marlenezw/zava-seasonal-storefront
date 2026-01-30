@@ -1,0 +1,37 @@
+{
+  "season": "Game Day",
+  "lastUpdated": "2026-01-30",
+  "hero": {
+    "backgroundImage": "images/hero/game-day-hero.png",
+    "badge": "Game Day",
+    "headline": "Go Ahead",
+    "subheadline": "Train like game day. Perform when it matters.",
+    "ctaText": "Shop Collection",
+    "ctaLink": "#highlights",
+    "featuredProducts": [
+      "Corporate Training Hoodie",
+      "Pro Performance Tee",
+      "Team Sports Backpack"
+    ]
+  },
+  "highlights": {
+    "title": "Gameday Essentials",
+    "subtitle": "Performance gear engineered for gameday training",
+    "categories": [
+      "Tops",
+      "Outerwear",
+      "Accessories"
+    ],
+    "maxProducts": 8,
+    "badges": {
+      "Corporate Training Hoodie": "Seasonal Pick",
+      "Pro Performance Tee": "Gameday Essential"
+    }
+  },
+  "theme": {
+    "primaryColor": "#0A0C0C",
+    "accentColor": "#2E7D32",
+    "mood": "competitive",
+    "designNotes": "Seasonal accent #2E7D32 applied to hero and product images"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "season": "Winter 2026",
+  "lastUpdated": "2026-01-30",
+  "hero": {
+    "backgroundImage": "images/hero/winter-2026-hero.png",
+    "badge": "Winter 2026",
+    "headline": "Go Ahead",
+    "subheadline": "Stay warm. Stay smart.",
+    "ctaText": "Shop Collection",
+    "ctaLink": "#highlights",
+    "featuredProducts": [
+      "Insulated Ski Jacket",
+      "Thermal Cycling Jacket",
+      "Snow Trail Gloves"
+    ]
+  },
+  "highlights": {
+    "title": "Winter Essentials",
+    "subtitle": "Performance gear engineered for winter training",
+    "products": [
+      "Insulated Ski Jacket",
+      "Thermal Cycling Jacket",
+      "Snow Trail Gloves",
+      "Corporate Training Hoodie",
+      "All-Weather Base Layer",
+      "TrailMaster Hiking Boots"
+    ],
+    "maxProducts": 8,
+    "badges": {
+      "Insulated Ski Jacket": "Seasonal Pick",
+      "Thermal Cycling Jacket": "Winter Essential"
+    }
+  },
+  "theme": {
+    "primaryColor": "#0A0C0C",
+    "accentColor": "#A8D5E5",
+    "mood": "cozy",
+    "designNotes": "Seasonal accent #A8D5E5 applied to hero and product images"
+  }
+}

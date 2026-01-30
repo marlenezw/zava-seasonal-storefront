@@ -1,0 +1,51 @@
+{
+  "onboarding_complete": false,
+  "onboarding_type": "",
+  "profile": {
+    "name": "",
+    "location": "",
+    "timezone": "",
+    "niche": "",
+    "sub_niche": "",
+    "social_handles": {
+      "instagram": "",
+      "tiktok": "",
+      "youtube": "",
+      "twitter": "",
+      "linkedin": ""
+    },
+    "follower_counts": {},
+    "goals": [],
+    "time_commitment": "",
+    "content_style": ""
+  },
+  "inspiration": {
+    "influencers": [],
+    "color_preferences": "",
+    "vibe_description": "",
+    "assets_folder": ""
+  },
+  "brand": {
+    "colors": {
+      "primary": "",
+      "secondary": "",
+      "accent": ""
+    },
+    "typography": {
+      "headline": "",
+      "body": ""
+    },
+    "trend_report_path": "",
+    "pitch_html_path": "",
+    "website_live_url": ""
+  },
+  "business": {
+    "dream_brands": [],
+    "current_dream_client": "",
+    "rate_card": {},
+    "income_goal": ""
+  },
+  "refinement_questions_asked": [],
+  "created_at": "",
+  "last_updated": ""
+}
