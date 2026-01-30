@@ -1,6 +1,6 @@
 # Seasonal Design Trends - Winter 2026
 
-Generated: 2026-01-30 18:24
+Generated: 2026-01-30 20:09
 
 ## Seasonal Accent Color
 **#A8D5E5** - Selected to complement Zava brand colors while evoking the seasonal mood.
@@ -22,7 +22,7 @@ Generated: 2026-01-30 18:24
 - Hero banner features dynamic winter athletic imagery
 - Accent color (#A8D5E5) used for rim lighting and tech glow effects
 - Hero products: Insulated Ski Jacket, Thermal Cycling Jacket, Snow Trail Gloves
-- Highlight products: Insulated Ski Jacket, Thermal Cycling Jacket, Snow Trail Gloves, Corporate Training Hoodie, All-Weather Base Layer, TrailMaster Hiking Boots
+- Highlight products: Insulated Ski Jacket, Thermal Cycling Jacket, Snow Trail Gloves, Corporate Training Hoodie, All-Weather Base Layer, Team Sports Backpack
 
 
 ## Application
