@@ -180,6 +180,38 @@ def status():
     })
 
 
+@app.route('/api/search', methods=['POST'])
+def search_products():
+    """
+    Semantic search for products.
+    
+    Request body: { "query": "womens summer clothes", "top_k": 5 }
+    Response: { "query": "...", "results": [...] }
+    """
+    data = request.get_json()
+    query = data.get('query', '').strip()
+    top_k = data.get('top_k', 5)
+    
+    if not query:
+        return jsonify({"error": "Query is required"}), 400
+    
+    # Import the semantic search skill
+    skill_path = PROJECT_ROOT / ".github" / "skills" / "semantic-search"
+    sys.path.insert(0, str(skill_path))
+    
+    try:
+        from agent import search
+        results = search(query, top_k=top_k)
+        return jsonify({
+            "query": query,
+            "results": results
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        sys.path.pop(0)
+
+
 @app.route('/')
 def index():
     """

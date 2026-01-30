@@ -57,3 +57,152 @@ zava-storefront/
 2. Verify all links and images work
 3. Check console for JavaScript errors
 4. Commit with clear, descriptive messages
+
+---
+
+## Available API Endpoints
+
+### Semantic Search API
+The backend provides a semantic search endpoint powered by Azure OpenAI embeddings. Use this for any search functionality.
+
+**Endpoint:** `POST /api/search`
+
+**Request:**
+```javascript
+const response = await fetch('/api/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ 
+        query: 'womens summer workout clothes',
+        top_k: 5  // optional, default 5
+    })
+});
+const data = await response.json();
+```
+
+**Response:**
+```json
+{
+    "query": "womens summer workout clothes",
+    "results": [
+        {
+            "name": "Summer Pro Performance Tee",
+            "category": "Tops",
+            "unitPrice": 28.0,
+            "imagePath": "images/products/pro-performance-tee.png",
+            "score": 0.8442
+        }
+    ]
+}
+```
+
+### Example Search Queries
+The semantic search understands natural language:
+- "womens summer clothes" → finds summer tops, shorts
+- "cold weather gear" → finds jackets, gloves, base layers
+- "running shoes" → finds Lightweight Running Shoes
+- "gym bag" → finds Team Sports Backpack
+- "warm layers for winter" → finds thermal gear
+
+### Search UI Implementation Pattern
+
+**HTML:**
+```html
+<section class="search-section">
+    <div class="search-container">
+        <input type="text" id="search-input" class="search-input" 
+               placeholder="Search products...">
+        <button id="search-btn" class="search-btn">Search</button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+</section>
+```
+
+**JavaScript:**
+```javascript
+async function searchProducts(query) {
+    const response = await fetch('/api/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+    });
+    return response.json();
+}
+
+function initSearch() {
+    const input = document.getElementById('search-input');
+    const btn = document.getElementById('search-btn');
+    const results = document.getElementById('search-results');
+    
+    async function performSearch() {
+        const query = input.value.trim();
+        if (!query) return;
+        
+        const data = await searchProducts(query);
+        renderResults(data.results, results);
+    }
+    
+    btn.addEventListener('click', performSearch);
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') performSearch();
+    });
+}
+
+function renderResults(products, container) {
+    if (!products.length) {
+        container.innerHTML = '<p class="no-results">No products found.</p>';
+        return;
+    }
+    
+    container.innerHTML = products.map(p => `
+        <div class="product-card">
+            <img src="${p.imagePath}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p class="category">${p.category}</p>
+            <p class="price">$${p.unitPrice.toFixed(2)}</p>
+        </div>
+    `).join('');
+}
+```
+
+**CSS (use brand colors):**
+```css
+.search-section {
+    padding: 2rem;
+    background: var(--zava-slate, #183D4C);
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 1rem;
+    border: 2px solid var(--zava-light-blue, #9EC9D9);
+    border-radius: 8px;
+    background: var(--zava-black, #0A0C0C);
+    color: white;
+}
+
+.search-btn {
+    padding: 1rem 2rem;
+    background: var(--zava-light-blue, #9EC9D9);
+    color: var(--zava-black, #0A0C0C);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-results {
+    max-width: 1200px;
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+}
+```
