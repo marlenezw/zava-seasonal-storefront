@@ -1,0 +1,29 @@
+# Azure deployment ignore (similar to .gitignore but for deployments)
+# Virtual environments
+zava_copilot/
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local files
+.git/
+.github/
+.devcontainer/
+.DS_Store
+*.pdf
+*.csv
+
+# Non-essential for API
+zava-storefront/versions/
+zava-storefront/hero/
+zava-storefront/products/
+demo-script*.md
+demoscript.txt
+README.md
+startup.txt

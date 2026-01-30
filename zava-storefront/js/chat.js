@@ -15,10 +15,39 @@ class ZavaChatWidget {
         this.clearBtn = document.getElementById('chat-clear');
         
         this.isProcessing = false;
-        this.serverUrl = 'http://localhost:5001';
+        this.serverUrl = this.detectServerUrl();
         this.storageKey = 'zava-chat-history';
         
         this.init();
+    }
+    
+    detectServerUrl() {
+        const hostname = window.location.hostname;
+        
+        // GitHub Pages - use Azure Container App backend
+        if (hostname.includes('github.io')) {
+            return 'https://zava-api.kindmushroom-3594608e.westus2.azurecontainerapps.io';
+        }
+        
+        // GitHub Codespaces - forward port 5001
+        if (hostname.includes('.app.github.dev')) {
+            // Convert storefront URL to API server URL
+            // e.g., xxx-3000.app.github.dev -> xxx-5001.app.github.dev
+            return window.location.origin.replace('-3000.', '-5001.');
+        }
+        
+        // Azure Container Apps - same origin
+        if (hostname.includes('.azurecontainerapps.io')) {
+            return window.location.origin;
+        }
+        
+        // Custom deployed backend (set via window config)
+        if (window.ZAVA_API_URL) {
+            return window.ZAVA_API_URL;
+        }
+        
+        // Default: local development
+        return 'http://localhost:5001';
     }
     
     init() {

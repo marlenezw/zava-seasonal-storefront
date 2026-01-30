@@ -1,0 +1,32 @@
+{
+  "name": "Zava Seasonal Storefront",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-azuretools.vscode-azureresourcegroups",
+        "GitHub.copilot"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+  "postCreateCommand": "pip install -r backend-requirements.txt && echo '✅ Dependencies installed!'",
+  "forwardPorts": [3000, 5001],
+  "portsAttributes": {
+    "3000": {
+      "label": "Storefront",
+      "onAutoForward": "openBrowser"
+    },
+    "5001": {
+      "label": "API Server",
+      "onAutoForward": "silent"
+    }
+  },
+  "postStartCommand": "echo '\n🚀 Zava Seasonal Storefront ready!\n\nStart the storefront: cd zava-storefront && python -m http.server 3000\nStart the API server: python server.py\n\nOr run both: ./start.sh'"
+}
