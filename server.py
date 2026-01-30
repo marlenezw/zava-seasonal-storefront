@@ -1,6 +1,7 @@
 """
 Zava Season Agent API Server
 Provides a REST API for the chat widget to trigger seasonal updates.
+Also serves the static storefront files.
 """
 import json
 import subprocess
@@ -8,14 +9,15 @@ import sys
 import os
 import re
 from pathlib import Path
-from flask import Flask, request, Response, jsonify
+from flask import Flask, request, Response, jsonify, send_from_directory
 from flask_cors import CORS
 
-app = Flask(__name__)
-CORS(app)  # Enable CORS for frontend requests
-
 PROJECT_ROOT = Path(__file__).parent
+STOREFRONT_DIR = PROJECT_ROOT / "zava-storefront"
 AGENT_PATH = PROJECT_ROOT / ".github" / "skills" / "seasonal-changes" / "agent.py"
+
+app = Flask(__name__, static_folder=str(STOREFRONT_DIR), static_url_path='')
+CORS(app)  # Enable CORS for frontend requests
 
 # Lines to filter out (noise)
 FILTER_PATTERNS = [
@@ -181,22 +183,45 @@ def status():
 @app.route('/')
 def index():
     """
-    Health check.
+    Serve the storefront homepage.
+    """
+    return send_from_directory(STOREFRONT_DIR, 'index.html')
+
+
+@app.route('/<path:path>')
+def serve_static(path):
+    """
+    Serve static files from the storefront directory.
+    """
+    file_path = STOREFRONT_DIR / path
+    if file_path.exists() and file_path.is_file():
+        return send_from_directory(STOREFRONT_DIR, path)
+    # For SPA routing, return index.html for unknown paths
+    return send_from_directory(STOREFRONT_DIR, 'index.html')
+
+
+@app.route('/api/health')
+def health():
+    """
+    Health check endpoint for the API.
     """
     return jsonify({
-        "service": "Zava Season Agent API",
+        "service": "Zava Seasonal Storefront",
         "version": "1.0.0",
         "endpoints": {
+            "GET /": "Storefront homepage",
             "POST /api/season": "Trigger seasonal update",
-            "GET /api/status": "Check server status"
+            "GET /api/status": "Check agent status",
+            "GET /api/health": "API health check"
         }
     })
 
 
 if __name__ == '__main__':
     print("=" * 50)
-    print("Zava Season Agent API Server")
+    print("Zava Seasonal Storefront Server")
     print("=" * 50)
+    print(f"Storefront: {STOREFRONT_DIR}")
     print(f"Agent path: {AGENT_PATH}")
     print(f"Agent exists: {AGENT_PATH.exists()}")
     print()
