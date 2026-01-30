@@ -4,62 +4,153 @@
     "category": "Accessories",
     "unitPrice": 85.0,
     "imagePath": "images/products/team-sports-backpack.png",
-    "totalSalesValue": 2306900.0
+    "totalSalesValue": 2306900.0,
+    "gender": "unisex",
+    "season": ["fall", "winter", "spring", "summer"],
+    "tags": ["backpack", "sports", "training", "gym", "travel"],
+    "description": "Durable backpack with smart compartments for athletes on the go."
   },
   {
     "name": "Insulated Ski Jacket",
     "category": "Outerwear",
     "unitPrice": 180.0,
     "imagePath": "images/products/insulated-ski-jacket.png",
-    "totalSalesValue": 1547100.0
+    "totalSalesValue": 1547100.0,
+    "gender": "unisex",
+    "season": ["winter"],
+    "tags": ["jacket", "ski", "snow", "cold", "insulated", "warm"],
+    "description": "Premium insulated jacket with smart temperature regulation for winter sports."
   },
   {
     "name": "Lightweight Running Shoes",
     "category": "Footwear",
     "unitPrice": 125.0,
     "imagePath": "images/products/lightweight-running-shoes.png",
-    "totalSalesValue": 1510375.0
+    "totalSalesValue": 1510375.0,
+    "gender": "unisex",
+    "season": ["spring", "summer", "fall"],
+    "tags": ["shoes", "running", "lightweight", "cardio", "marathon"],
+    "description": "Ultra-light running shoes with biomechanics tracking technology."
   },
   {
     "name": "Endurance Cycling Shorts",
     "category": "Bottoms",
     "unitPrice": 55.0,
     "imagePath": "images/products/endurance-cycling-shorts.png",
-    "totalSalesValue": 1251635.0
+    "totalSalesValue": 1251635.0,
+    "gender": "unisex",
+    "season": ["spring", "summer"],
+    "tags": ["shorts", "cycling", "bike", "endurance", "padded"],
+    "description": "Performance cycling shorts with moisture control and padding."
   },
   {
     "name": "Thermal Cycling Jacket",
     "category": "Outerwear",
     "unitPrice": 110.0,
     "imagePath": "images/products/thermal-cycling-jacket.png",
-    "totalSalesValue": 1105610.0
+    "totalSalesValue": 1105610.0,
+    "gender": "unisex",
+    "season": ["fall", "winter"],
+    "tags": ["jacket", "cycling", "thermal", "warm", "windproof"],
+    "description": "Thermal cycling jacket with wind resistance and reflective elements."
   },
   {
     "name": "All-Weather Base Layer",
-    "category": "Tops",
+    "category": "Base Layers",
     "unitPrice": 65.0,
     "imagePath": "images/products/all-weather-base-layer.png",
-    "totalSalesValue": 908115.0
+    "totalSalesValue": 908115.0,
+    "gender": "unisex",
+    "season": ["fall", "winter", "spring"],
+    "tags": ["base layer", "thermal", "compression", "moisture-wicking"],
+    "description": "Versatile base layer with smart fiber temperature regulation."
   },
   {
     "name": "Corporate Training Hoodie",
     "category": "Tops",
     "unitPrice": 72.0,
     "imagePath": "images/products/corporate-training-hoodie.png",
-    "totalSalesValue": 852912.0
+    "totalSalesValue": 852912.0,
+    "gender": "unisex",
+    "season": ["fall", "winter", "spring"],
+    "tags": ["hoodie", "training", "casual", "warm", "comfortable"],
+    "description": "Premium training hoodie perfect for warm-ups and casual wear."
   },
   {
     "name": "Summer Pro Performance Tee",
     "category": "Tops",
     "unitPrice": 28.0,
-    "imagePath": "images/products/pro-performance-tee.png",
-    "totalSalesValue": 644252.0
+    "imagePath": "images/products/summer-pro-performance-tee.png",
+    "totalSalesValue": 644252.0,
+    "gender": "unisex",
+    "season": ["summer", "spring"],
+    "tags": ["tee", "t-shirt", "performance", "breathable", "lightweight"],
+    "description": "Breathable performance tee with moisture-wicking smart fibers."
   },
   {
     "name": "Snow Trail Gloves",
     "category": "Accessories",
     "unitPrice": 35.0,
     "imagePath": "images/products/snow-trail-gloves.png",
-    "totalSalesValue": 606795.0
+    "totalSalesValue": 606795.0,
+    "gender": "unisex",
+    "season": ["winter"],
+    "tags": ["gloves", "snow", "winter", "warm", "touchscreen"],
+    "description": "Insulated gloves with touchscreen compatibility and grip technology."
+  },
+  {
+    "name": "Women's Running Tank",
+    "category": "Tops",
+    "unitPrice": 32.0,
+    "imagePath": "images/products/womens-running-tank.png",
+    "totalSalesValue": 523400.0,
+    "gender": "women",
+    "season": ["summer", "spring"],
+    "tags": ["tank", "running", "women", "breathable", "lightweight", "cardio"],
+    "description": "Lightweight women's tank top designed for running and high-intensity workouts."
+  },
+  {
+    "name": "Women's Performance Leggings",
+    "category": "Bottoms",
+    "unitPrice": 68.0,
+    "imagePath": "images/products/womens-performance-leggings.png",
+    "totalSalesValue": 892300.0,
+    "gender": "women",
+    "season": ["summer", "spring", "fall"],
+    "tags": ["leggings", "women", "yoga", "running", "compression", "high-waist"],
+    "description": "High-waist performance leggings with compression fit and smart fabric."
+  },
+  {
+    "name": "Pro Running Tights",
+    "category": "Bottoms",
+    "unitPrice": 75.0,
+    "imagePath": "images/products/pro-running-tights.png",
+    "totalSalesValue": 678500.0,
+    "gender": "unisex",
+    "season": ["fall", "winter", "spring"],
+    "tags": ["tights", "running", "compression", "thermal"],
+    "description": "Professional running tights with muscle support and thermal regulation."
+  },
+  {
+    "name": "Training Tank",
+    "category": "Tops",
+    "unitPrice": 25.0,
+    "imagePath": "images/products/training-tank.png",
+    "totalSalesValue": 445200.0,
+    "gender": "unisex",
+    "season": ["summer", "spring"],
+    "tags": ["tank", "training", "gym", "breathable", "sleeveless"],
+    "description": "Versatile training tank for gym workouts and outdoor activities."
+  },
+  {
+    "name": "Recovery Compression Socks",
+    "category": "Accessories",
+    "unitPrice": 28.0,
+    "imagePath": "images/products/recovery-compression-socks.png",
+    "totalSalesValue": 334600.0,
+    "gender": "unisex",
+    "season": ["summer", "spring", "fall", "winter"],
+    "tags": ["socks", "compression", "recovery", "running", "circulation"],
+    "description": "Graduated compression socks for enhanced recovery and circulation."
   }
 ]
