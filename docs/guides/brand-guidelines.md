@@ -252,7 +252,7 @@ Products should be selected based on:
 
 **Examples:**
 - "Insulated Ski Jacket" ✅
-- "Pro Performance Tee" ✅
+- "Summer Pro Performance Tee" ✅
 - "Endurance Cycling Shorts" ✅
 
 ---

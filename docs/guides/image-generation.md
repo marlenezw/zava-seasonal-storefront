@@ -63,7 +63,7 @@ from image_gen import generate_hero_image
 generate_hero_image(
     season="Summer 2026",
     theme="vibrant, energetic, outdoor training",
-    featured_products=["Pro Performance Tee", "Endurance Cycling Shorts"],
+    featured_products=["Summer Pro Performance Tee", "Endurance Cycling Shorts"],
     mood="vibrant",
     seasonal_accent_color="#FFB347",
     output_path="zava-storefront/images/hero/summer-2026-hero.png"
@@ -76,7 +76,7 @@ generate_hero_image(
 |-----------|------|-------------|---------|
 | `season` | string | Season name | "Summer 2026" |
 | `theme` | string | Visual theme keywords | "vibrant, energetic" |
-| `featured_products` | list | Product names for context | ["Pro Performance Tee"] |
+| `featured_products` | list | Product names for context | ["Summer Pro Performance Tee"] |
 | `mood` | string | Overall mood/feeling | "vibrant" |
 | `seasonal_accent_color` | string | Hex color code | "#FFB347" |
 | `output_path` | string | Where to save image | "images/hero/..." |
@@ -123,7 +123,7 @@ sys.path.insert(0, '.github/skills/product-image-generator')
 from image_gen import generate_product_image
 
 generate_product_image(
-    product_name="Pro Performance Tee",
+    product_name="Summer Pro Performance Tee",
     category="Tops",
     seasonal_accent_color="#FFB347",
     output_path="zava-storefront/images/products/pro-performance-tee.png"
@@ -165,7 +165,7 @@ from image_gen import generate_seasonal_product_images
 # Generate 3 products for Summer
 generate_seasonal_product_images(
     product_names=[
-        "Pro Performance Tee",
+        "Summer Pro Performance Tee",
         "Endurance Cycling Shorts",
         "Lightweight Running Shoes"
     ],
@@ -358,7 +358,7 @@ For special occasions, use custom colors:
 generate_hero_image(
     season="Football Season 2026",
     theme="competitive, intense, game day energy",
-    featured_products=["Pro Performance Tee", "Team Sports Backpack"],
+    featured_products=["Summer Pro Performance Tee", "Team Sports Backpack"],
     mood="intense",
     seasonal_accent_color="#E85D04",  # Orange
     output_path="zava-storefront/images/hero/football-season-2026-hero.png"

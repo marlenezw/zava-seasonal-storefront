@@ -39,8 +39,8 @@ The Zava Seasonal Storefront automatically adapts its visual appearance and feat
 | Season | Featured Products |
 |--------|------------------|
 | Winter | Insulated Ski Jacket, Thermal Cycling Jacket, Snow Trail Gloves |
-| Spring | Lightweight Running Shoes, Pro Performance Tee, Endurance Cycling Shorts |
-| Summer | Pro Performance Tee, Endurance Cycling Shorts, Lightweight Running Shoes |
+| Spring | Lightweight Running Shoes, Summer Pro Performance Tee, Endurance Cycling Shorts |
+| Summer | Summer Pro Performance Tee, Endurance Cycling Shorts, Lightweight Running Shoes |
 | Fall | Corporate Training Hoodie, Thermal Cycling Jacket, Team Sports Backpack |
 
 ### Seasonal Subheadlines
@@ -120,7 +120,7 @@ Type in the storefront chat:
   "headline": "Go Ahead",
   "subheadline": "Peak performance. Unlimited potential.",
   "featuredProducts": [
-    "Pro Performance Tee",
+    "Summer Pro Performance Tee",
     "Endurance Cycling Shorts",
     "Lightweight Running Shoes"
   ],
@@ -159,7 +159,7 @@ from image_gen import generate_hero_image
 generate_hero_image(
     season="Summer 2026",
     theme="vibrant, energetic, outdoor training",
-    featured_products=["Pro Performance Tee"],
+    featured_products=["Summer Pro Performance Tee"],
     mood="vibrant",
     seasonal_accent_color="#FFB347"
 )
@@ -174,7 +174,7 @@ sys.path.insert(0, '.github/skills/product-image-generator')
 from image_gen import generate_seasonal_product_images
 
 generate_seasonal_product_images(
-    product_names=["Pro Performance Tee", "Endurance Cycling Shorts"],
+    product_names=["Summer Pro Performance Tee", "Endurance Cycling Shorts"],
     seasonal_accent_color="#FFB347"
 )
 ```
