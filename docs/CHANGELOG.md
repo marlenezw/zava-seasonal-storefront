@@ -9,9 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Docs agent for documentation management
+- Security agent for vulnerability scanning
 - Comprehensive documentation in `docs/` directory
 - Litware Edition Endurance Cycling Shorts (custom product for top customer)
-- Symlink for `image_gen.py` at project root
+
+### Removed
+- Redundant `image_gen.py` symlink from project root (file lives in `.github/skills/*/`)
 
 ---
 

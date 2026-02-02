@@ -149,6 +149,9 @@ code zava-storefront/data/seasonal-config.json
 ### Generate Hero Image Only
 
 ```python
+# Run from project root
+import sys
+sys.path.insert(0, '.github/skills/product-image-generator')
 from image_gen import generate_hero_image
 
 generate_hero_image(
@@ -163,6 +166,9 @@ generate_hero_image(
 ### Generate Product Images Only
 
 ```python
+# Run from project root
+import sys
+sys.path.insert(0, '.github/skills/product-image-generator')
 from image_gen import generate_seasonal_product_images
 
 generate_seasonal_product_images(
