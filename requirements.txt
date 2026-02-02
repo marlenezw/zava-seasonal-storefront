@@ -1,7 +1,7 @@
 # Zava Seasonal Storefront API
 flask==3.0.0
 flask-cors==6.0.2
-gunicorn==22.0.0
+gunicorn==25.0.1
 
 # Azure & OpenAI
 azure-identity==1.16.1
