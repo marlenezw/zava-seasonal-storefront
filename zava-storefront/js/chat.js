@@ -83,27 +83,44 @@ class ZavaChatWidget {
     }
     
     saveHistory() {
-        const history = this.messages.innerHTML;
-        localStorage.setItem(this.storageKey, history);
+        // Save only the text content, not HTML to prevent XSS
+        const messages = Array.from(this.messages.children).map(msg => {
+            return {
+                type: msg.classList.contains('user') ? 'user' : 'bot',
+                text: msg.textContent
+            };
+        });
+        localStorage.setItem(this.storageKey, JSON.stringify(messages));
     }
     
     restoreHistory() {
-        const history = localStorage.getItem(this.storageKey);
-        if (history) {
-            this.messages.innerHTML = history;
-            this.messages.scrollTop = this.messages.scrollHeight;
+        try {
+            const historyJson = localStorage.getItem(this.storageKey);
+            if (historyJson) {
+                const messages = JSON.parse(historyJson);
+                this.messages.innerHTML = ''; // Clear existing
+                messages.forEach(msg => {
+                    this.addMessage(msg.text, msg.type);
+                });
+                this.messages.scrollTop = this.messages.scrollHeight;
+            }
+        } catch (e) {
+            console.error('Failed to restore history:', e);
+            // Clear corrupted history
+            localStorage.removeItem(this.storageKey);
         }
     }
     
     clearHistory() {
         localStorage.removeItem(this.storageKey);
-        this.messages.innerHTML = `
-            <div class="chat-message bot">
-                <div class="message-content">
-                    Hi! Welcome to Zava Seasonal Storefront. Are you interested in seeing any of our other seasonal collections? Try Summer 2026 or Fall 2026.
-                </div>
-            </div>
-        `;
+        this.messages.innerHTML = '';
+        this.addMessage('Hi! Welcome to Zava Seasonal Storefront. Are you interested in seeing any of our other seasonal collections? Try Summer 2026 or Fall 2026.');
+    }
+    
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
     
     addMessage(content, type = 'bot', isLog = false) {
@@ -113,8 +130,10 @@ class ZavaChatWidget {
         const contentDiv = document.createElement('div');
         contentDiv.className = 'message-content';
         
-        if (isLog) {
-            contentDiv.innerHTML = content;
+        // Always use textContent to prevent XSS, unless it's a trusted log entry
+        if (isLog && type === 'bot') {
+            // For agent logs, sanitize but allow basic formatting
+            contentDiv.textContent = content;
         } else {
             contentDiv.textContent = content;
         }
@@ -133,7 +152,10 @@ class ZavaChatWidget {
         
         const contentDiv = document.createElement('div');
         contentDiv.className = 'message-content';
-        contentDiv.innerHTML = '<strong>🤖 Agent Activity:</strong>';
+        
+        const titleSpan = document.createElement('strong');
+        titleSpan.textContent = '🤖 Agent Activity:';
+        contentDiv.appendChild(titleSpan);
         
         const logDiv = document.createElement('div');
         logDiv.className = 'agent-log';
@@ -162,7 +184,17 @@ class ZavaChatWidget {
         
         const entry = document.createElement('div');
         entry.className = `log-entry ${type}`;
-        entry.innerHTML = `<span class="log-icon">${icons[type] || '•'}</span><span class="log-text">${text}</span>`;
+        
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'log-icon';
+        iconSpan.textContent = icons[type] || '•';
+        
+        const textSpan = document.createElement('span');
+        textSpan.className = 'log-text';
+        textSpan.textContent = text;
+        
+        entry.appendChild(iconSpan);
+        entry.appendChild(textSpan);
         
         logDiv.appendChild(entry);
         logDiv.scrollTop = logDiv.scrollHeight;

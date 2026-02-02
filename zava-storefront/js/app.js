@@ -98,16 +98,33 @@ class ZavaStorefront {
             featuredProductNames.includes(p.name)
         ).slice(0, 3);
 
-        container.innerHTML = heroProducts.map(product => `
-            <div class="hero-product-card">
-                <img src="${product.imagePath || 'images/products/placeholder.webp'}" 
-                     alt="${product.name}" 
-                     class="hero-product-img"
-                     onerror="this.src='images/products/placeholder.webp'">
-                <div class="hero-product-name">${product.name}</div>
-                <div class="hero-product-price">$${product.unitPrice}</div>
-            </div>
-        `).join('');
+        // Clear existing content
+        container.innerHTML = '';
+        
+        // Create elements safely without innerHTML
+        heroProducts.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'hero-product-card';
+            
+            const img = document.createElement('img');
+            img.src = product.imagePath || 'images/products/placeholder.webp';
+            img.alt = product.name;
+            img.className = 'hero-product-img';
+            img.onerror = function() { this.src = 'images/products/placeholder.webp'; };
+            
+            const name = document.createElement('div');
+            name.className = 'hero-product-name';
+            name.textContent = product.name;
+            
+            const price = document.createElement('div');
+            price.className = 'hero-product-price';
+            price.textContent = `$${product.unitPrice}`;
+            
+            card.appendChild(img);
+            card.appendChild(name);
+            card.appendChild(price);
+            container.appendChild(card);
+        });
     }
 
     renderHighlights() {
@@ -123,25 +140,61 @@ class ZavaStorefront {
             config.highlights.maxProducts
         );
 
-        // Render product grid
+        // Render product grid safely
         const grid = document.getElementById('product-grid');
         if (!grid) return;
 
-        grid.innerHTML = highlightProducts.map(product => `
-            <div class="product-card">
-                ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
-                <img src="${product.imagePath || 'images/products/placeholder.webp'}" 
-                     alt="${product.name}" 
-                     class="product-image"
-                     onerror="this.src='images/products/placeholder.webp'">
-                <div class="product-info">
-                    <div class="product-category">${product.category}</div>
-                    <div class="product-name">${product.name}</div>
-                    <div class="product-price">$${product.unitPrice}</div>
-                    <a href="#" class="product-cta">Quick Shop</a>
-                </div>
-            </div>
-        `).join('');
+        // Clear existing content
+        grid.innerHTML = '';
+        
+        // Create elements safely without innerHTML
+        highlightProducts.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            // Add badge if present
+            if (product.badge) {
+                const badge = document.createElement('span');
+                badge.className = 'product-badge';
+                badge.textContent = product.badge;
+                card.appendChild(badge);
+            }
+            
+            const img = document.createElement('img');
+            img.src = product.imagePath || 'images/products/placeholder.webp';
+            img.alt = product.name;
+            img.className = 'product-image';
+            img.onerror = function() { this.src = 'images/products/placeholder.webp'; };
+            
+            const info = document.createElement('div');
+            info.className = 'product-info';
+            
+            const category = document.createElement('div');
+            category.className = 'product-category';
+            category.textContent = product.category;
+            
+            const name = document.createElement('div');
+            name.className = 'product-name';
+            name.textContent = product.name;
+            
+            const price = document.createElement('div');
+            price.className = 'product-price';
+            price.textContent = `$${product.unitPrice}`;
+            
+            const cta = document.createElement('a');
+            cta.href = '#';
+            cta.className = 'product-cta';
+            cta.textContent = 'Quick Shop';
+            
+            info.appendChild(category);
+            info.appendChild(name);
+            info.appendChild(price);
+            info.appendChild(cta);
+            
+            card.appendChild(img);
+            card.appendChild(info);
+            grid.appendChild(card);
+        });
     }
 
     getSeasonalProducts(categories = [], maxProducts = 8) {

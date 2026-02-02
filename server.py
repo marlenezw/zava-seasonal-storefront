@@ -17,7 +17,22 @@ STOREFRONT_DIR = PROJECT_ROOT / "zava-storefront"
 AGENT_PATH = PROJECT_ROOT / ".github" / "skills" / "seasonal-changes" / "agent.py"
 
 app = Flask(__name__, static_folder=str(STOREFRONT_DIR), static_url_path='')
-CORS(app)  # Enable CORS for frontend requests
+
+# Configure CORS with specific origins for security
+# In production, replace with actual frontend domain
+CORS(app, resources={
+    r"/api/*": {
+        "origins": [
+            "http://localhost:3000",
+            "http://localhost:5001",
+            "https://*.github.io",
+            "https://*.azurecontainerapps.io",
+            "https://*.app.github.dev"
+        ],
+        "methods": ["GET", "POST"],
+        "allow_headers": ["Content-Type"]
+    }
+})
 
 # Lines to filter out (noise)
 FILTER_PATTERNS = [
@@ -44,6 +59,18 @@ FILTER_PATTERNS = [
     r'^\}',
     r'environment configuration',
 ]
+
+
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses."""
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    # Add CSP for additional XSS protection
+    response.headers['Content-Security-Policy'] = "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://zava-api.kindmushroom-3594608e.westus2.azurecontainerapps.io; img-src 'self' data: https:; style-src 'self' 'unsafe-inline';"
+    return response
 
 
 def should_filter(line: str) -> bool:
@@ -143,6 +170,31 @@ def parse_agent_line(line: str) -> dict:
         return None
 
 
+def validate_season_input(season: str) -> tuple[bool, str]:
+    """
+    Validate season input to prevent injection attacks.
+    
+    Returns:
+        (is_valid, error_message)
+    """
+    if not season or not season.strip():
+        return False, "Season is required"
+    
+    season = season.strip()
+    
+    # Length validation
+    if len(season) > 100:
+        return False, "Season name too long (max 100 characters)"
+    
+    # Allow only alphanumeric, spaces, and common punctuation
+    import string
+    allowed_chars = string.ascii_letters + string.digits + " '-"
+    if not all(c in allowed_chars for c in season):
+        return False, "Season contains invalid characters"
+    
+    return True, season
+
+
 @app.route('/api/season', methods=['POST'])
 def update_season():
     """
@@ -152,10 +204,14 @@ def update_season():
     Response: Server-Sent Events stream of agent progress
     """
     data = request.get_json()
-    season = data.get('season')
+    season = data.get('season', '')
     
-    if not season:
-        return jsonify({"error": "Season is required"}), 400
+    # Validate input
+    is_valid, result = validate_season_input(season)
+    if not is_valid:
+        return jsonify({"error": result}), 400
+    
+    season = result  # Use sanitized version
     
     return Response(
         generate_events(season),
@@ -192,8 +248,20 @@ def search_products():
     query = data.get('query', '').strip()
     top_k = data.get('top_k', 5)
     
+    # Validate query
     if not query:
         return jsonify({"error": "Query is required"}), 400
+    
+    if len(query) > 500:
+        return jsonify({"error": "Query too long (max 500 characters)"}), 400
+    
+    # Validate top_k
+    try:
+        top_k = int(top_k)
+        if top_k < 1 or top_k > 50:
+            return jsonify({"error": "top_k must be between 1 and 50"}), 400
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid top_k parameter"}), 400
     
     # Import the semantic search skill
     skill_path = PROJECT_ROOT / ".github" / "skills" / "semantic-search"
@@ -224,8 +292,23 @@ def index():
 def serve_static(path):
     """
     Serve static files from the storefront directory.
+    Includes path traversal protection.
     """
+    # Prevent path traversal attacks
+    if '..' in path or path.startswith('/'):
+        return jsonify({"error": "Invalid path"}), 400
+    
     file_path = STOREFRONT_DIR / path
+    
+    # Ensure the resolved path is within STOREFRONT_DIR
+    try:
+        file_path = file_path.resolve()
+        STOREFRONT_DIR.resolve()
+        if not str(file_path).startswith(str(STOREFRONT_DIR.resolve())):
+            return jsonify({"error": "Invalid path"}), 400
+    except (ValueError, OSError):
+        return jsonify({"error": "Invalid path"}), 400
+    
     if file_path.exists() and file_path.is_file():
         return send_from_directory(STOREFRONT_DIR, path)
     # For SPA routing, return index.html for unknown paths
@@ -261,4 +344,6 @@ if __name__ == '__main__':
     print("Press Ctrl+C to stop")
     print("=" * 50)
     
-    app.run(host='0.0.0.0', port=5001, debug=True, threaded=True)
+    # Use environment variable to control debug mode, default to False for security
+    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(host='0.0.0.0', port=5001, debug=debug_mode, threaded=True)
