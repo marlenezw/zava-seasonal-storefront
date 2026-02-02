@@ -291,7 +291,7 @@ def search_products():
         
         # Simple text matching
         query_lower = query.lower()
-        query_words = query_lower.split()
+        query_words = [word for word in query_lower.split() if word.strip()]
         
         # Handle empty query after splitting
         if not query_words:
