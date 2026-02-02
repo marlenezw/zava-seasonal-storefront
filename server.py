@@ -69,7 +69,8 @@ def add_security_headers(response):
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['X-XSS-Protection'] = '1; mode=block'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
-    # Add CSP for additional XSS protection
+    # Note: CSP includes unsafe-inline/unsafe-eval for compatibility with current frontend.
+    # TODO: Implement nonces or hashes to remove unsafe-inline/unsafe-eval directives.
     response.headers['Content-Security-Policy'] = "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://zava-api.kindmushroom-3594608e.westus2.azurecontainerapps.io; img-src 'self' data: https:; style-src 'self' 'unsafe-inline';"
     return response
 
@@ -187,7 +188,7 @@ def validate_season_input(season: str) -> tuple[bool, str]:
     if len(season) > 100:
         return False, "Season name too long (max 100 characters)"
     
-    # Allow only alphanumeric, spaces, and common punctuation
+    # Allow only alphanumeric, spaces, hyphens, and apostrophes
     allowed_chars = string.ascii_letters + string.digits + " '-"
     if not all(c in allowed_chars for c in season):
         return False, "Season contains invalid characters"

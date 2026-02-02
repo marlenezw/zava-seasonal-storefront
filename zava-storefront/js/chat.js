@@ -117,12 +117,6 @@ class ZavaChatWidget {
         this.addMessage('Hi! Welcome to Zava Seasonal Storefront. Are you interested in seeing any of our other seasonal collections? Try Summer 2026 or Fall 2026.');
     }
     
-    escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
-    
     addMessage(content, type = 'bot', isLog = false) {
         const message = document.createElement('div');
         message.className = `chat-message ${type}`;
