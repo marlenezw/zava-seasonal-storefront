@@ -289,4 +289,4 @@ Products should be selected based on:
 
 ---
 
-**Questions?** Contact the brand team or see the [full brand guide](.github/zava-brand-guide.md) in the repository.
+**Questions?** Contact the brand team or see the [full brand guide](../../.github/zava-brand-guide.md) in the repository.
