@@ -1,5 +1,5 @@
 # Zava Seasonal Storefront API
-flask==3.0.0
+flask==3.1.2
 flask-cors==6.0.2
 gunicorn==22.0.0
 
