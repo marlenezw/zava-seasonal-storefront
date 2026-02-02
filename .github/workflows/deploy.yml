@@ -36,10 +36,33 @@ jobs:
 
       - name: Deploy to Container Apps
         run: |
-          az containerapp update \
-            --name ${{ env.AZURE_CONTAINER_APP }} \
-            --resource-group ${{ env.AZURE_RESOURCE_GROUP }} \
-            --image ${{ env.IMAGE_TAG }}
+          MAX_RETRIES=5
+          RETRY_COUNT=0
+          WAIT_TIME=30
+          
+          while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
+            echo "Attempting to update container app (attempt $((RETRY_COUNT + 1))/$MAX_RETRIES)..."
+            
+            if az containerapp update \
+              --name ${{ env.AZURE_CONTAINER_APP }} \
+              --resource-group ${{ env.AZURE_RESOURCE_GROUP }} \
+              --image ${{ env.IMAGE_TAG }}; then
+              echo "Container app updated successfully!"
+              exit 0
+            else
+              EXIT_CODE=$?
+              RETRY_COUNT=$((RETRY_COUNT + 1))
+              
+              if [ $RETRY_COUNT -lt $MAX_RETRIES ]; then
+                echo "Update failed with exit code $EXIT_CODE. Waiting ${WAIT_TIME}s before retry..."
+                sleep $WAIT_TIME
+                WAIT_TIME=$((WAIT_TIME * 2))  # Exponential backoff
+              else
+                echo "Failed to update container app after $MAX_RETRIES attempts."
+                exit $EXIT_CODE
+              fi
+            fi
+          done
 
   update-gh-pages:
     runs-on: ubuntu-latest
