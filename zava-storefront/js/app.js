@@ -323,7 +323,8 @@ class ZavaStorefront {
             
             const price = document.createElement('div');
             price.className = 'product-price';
-            price.textContent = `$${product.unitPrice.toFixed(2)}`;
+            const priceValue = typeof product.unitPrice === 'number' ? product.unitPrice : 0;
+            price.textContent = `$${priceValue.toFixed(2)}`;
             
             const cta = document.createElement('a');
             cta.href = '#';

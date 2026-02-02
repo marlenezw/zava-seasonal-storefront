@@ -279,8 +279,8 @@ def search_products():
         })
     except Exception as e:
         # Fallback to simple text-based search
-        if sys.path and str(skill_path) in sys.path:
-            sys.path.remove(str(skill_path))
+        if sys.path and str(skill_path) == sys.path[0]:
+            sys.path.pop(0)
         
         app.logger.info(f"Semantic search failed: {e}. Using text-based fallback.")
         
@@ -291,6 +291,15 @@ def search_products():
         
         # Simple text matching
         query_lower = query.lower()
+        query_words = query_lower.split()
+        
+        # Handle empty query after splitting
+        if not query_words:
+            return jsonify({
+                "query": query,
+                "results": []
+            })
+        
         results = []
         
         for product in products:
@@ -298,7 +307,6 @@ def search_products():
             searchable_text = f"{product.get('name', '')} {product.get('category', '')}".lower()
             
             # Check if query words appear in product text
-            query_words = query_lower.split()
             for word in query_words:
                 if word in searchable_text:
                     score += 1
