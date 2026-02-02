@@ -132,8 +132,9 @@ The server starts at `http://localhost:5001`
 |----------|--------|-------------|
 | `/` | GET | Main storefront |
 | `/api/search` | POST | Semantic product search |
-| `/api/seasonal-update` | POST | Trigger seasonal update |
-| `/api/stream-seasonal-update` | GET | SSE stream for updates |
+| `/api/season` | POST | Trigger seasonal update (SSE stream) |
+| `/api/status` | GET | Check agent status |
+| `/api/health` | GET | API health check |
 
 ---
 

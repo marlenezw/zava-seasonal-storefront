@@ -86,10 +86,12 @@ This automatically:
 ### Using the API
 
 ```bash
-curl -X POST http://localhost:5001/api/seasonal-update \
+curl -X POST http://localhost:5001/api/season \
   -H "Content-Type: application/json" \
   -d '{"season": "Summer 2026"}'
 ```
+
+This returns a Server-Sent Events (SSE) stream with real-time progress updates.
 
 ### Using the Chat Widget
 

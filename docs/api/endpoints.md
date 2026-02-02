@@ -112,9 +112,9 @@ curl -X POST http://localhost:5001/api/search \
 
 ### Seasonal Updates
 
-#### POST /api/seasonal-update
+#### POST /api/season
 
-Triggers a seasonal storefront update. Generates new hero banner and updates configuration.
+Triggers a seasonal storefront update with Server-Sent Events streaming. Generates new hero banner, updates product images, and updates configuration.
 
 **Request Body:**
 | Field | Type | Required | Description |
@@ -123,52 +123,118 @@ Triggers a seasonal storefront update. Generates new hero banner and updates con
 
 **Example Request:**
 ```bash
-curl -X POST http://localhost:5001/api/seasonal-update \
+curl -X POST http://localhost:5001/api/season \
   -H "Content-Type: application/json" \
   -d '{"season": "Summer 2026"}'
 ```
 
-**Example Response:**
-```json
-{
-  "status": "success",
-  "message": "Seasonal update completed",
-  "season": "Summer 2026"
-}
-```
+**Response:** Server-Sent Events (SSE) stream
 
----
+The response streams progress events in real-time as the seasonal update executes.
 
-#### GET /api/stream-seasonal-update
-
-Server-Sent Events (SSE) endpoint for streaming seasonal update progress.
-
-**Query Parameters:**
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| season | string | Yes | Season name |
-
-**Example:**
+**JavaScript Example:**
 ```javascript
-const eventSource = new EventSource('/api/stream-seasonal-update?season=Summer%202026');
-
-eventSource.onmessage = (event) => {
-  const data = JSON.parse(event.data);
-  console.log(data.type, data.message);
-};
-
-eventSource.onerror = () => {
-  eventSource.close();
-};
+fetch('/api/season', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ season: 'Summer 2026' })
+})
+.then(response => {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  
+  function read() {
+    reader.read().then(({ done, value }) => {
+      if (done) return;
+      
+      const chunk = decoder.decode(value);
+      const lines = chunk.split('\n');
+      
+      lines.forEach(line => {
+        if (line.startsWith('data: ')) {
+          const data = JSON.parse(line.substring(6));
+          console.log(data.type, data.message);
+        }
+      });
+      
+      read();
+    });
+  }
+  
+  read();
+});
 ```
 
 **Event Types:**
 | Type | Description |
 |------|-------------|
-| `start` | Update process started |
-| `progress` | Progress message |
+| `skill` | Skill invocation started |
+| `step` | Processing step |
+| `success` | Step completed successfully |
+| `tool` | Tool usage (image_generation, config_update, version_backup) |
+| `info` | Informational message |
 | `complete` | Update finished successfully |
 | `error` | Error occurred |
+
+**Example Events:**
+```
+data: {"type": "skill", "name": "seasonal-changes", "message": "Invoking seasonal-changes skill..."}
+
+data: {"type": "step", "message": "Season: Summer 2026"}
+
+data: {"type": "success", "message": "✅ Step 1: Season configuration loaded"}
+
+data: {"type": "tool", "name": "image_generation", "message": "🎨 Generating hero image..."}
+
+data: {"type": "complete", "message": "Seasonal update complete! Refreshing page..."}
+```
+
+---
+
+### Status and Health
+
+#### GET /api/status
+
+Check the status of the seasonal update agent.
+
+**Example Request:**
+```bash
+curl http://localhost:5001/api/status
+```
+
+**Example Response:**
+```json
+{
+  "status": "ok",
+  "agent_path": "/home/runner/work/zava-seasonal-storefront/.github/skills/seasonal-changes/agent.py",
+  "agent_exists": true
+}
+```
+
+---
+
+#### GET /api/health
+
+Health check endpoint for monitoring and load balancers.
+
+**Example Request:**
+```bash
+curl http://localhost:5001/api/health
+```
+
+**Example Response:**
+```json
+{
+  "service": "Zava Seasonal Storefront",
+  "version": "1.0.0",
+  "endpoints": {
+    "GET /": "Storefront homepage",
+    "POST /api/season": "Trigger seasonal update",
+    "GET /api/status": "Check agent status",
+    "GET /api/health": "API health check"
+  }
+}
+```
 
 ---
 
@@ -209,11 +275,11 @@ In production, the API may enforce rate limits:
 | Endpoint | Limit |
 |----------|-------|
 | `/api/search` | 100 requests/minute |
-| `/api/seasonal-update` | 10 requests/hour |
+| `/api/season` | 10 requests/hour |
 
 ---
 
 ## See Also
 
-- [Semantic Search Documentation](search.md)
+- [Seasonal Updates Guide](../guides/seasonal-updates.md)
 - [Setup Guide](../setup.md)

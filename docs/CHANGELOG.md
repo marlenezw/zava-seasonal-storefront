@@ -8,10 +8,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Comprehensive documentation in `docs/` directory
+  - Brand guidelines documentation (`docs/guides/brand-guidelines.md`)
+  - Image generation guide (`docs/guides/image-generation.md`)
+  - Complete API endpoint documentation with SSE examples
+  - Status and health endpoint documentation
 - Docs agent for documentation management
 - Security agent for vulnerability scanning
-- Comprehensive documentation in `docs/` directory
-- Litware Edition Endurance Cycling Shorts (custom product for top customer)
+
+### Changed
+- Updated API documentation to reflect actual endpoints
+  - `/api/season` (POST) for seasonal updates with SSE streaming
+  - `/api/status` (GET) for agent status checks
+  - `/api/health` (GET) for health monitoring
+  - Removed references to non-existent `/api/seasonal-update` and `/api/stream-seasonal-update`
+- Corrected setup guide with accurate endpoint listing
+- Enhanced seasonal updates guide with SSE usage examples
+
+### Fixed
+- Fixed incorrect API endpoint names in documentation
+- Removed broken links to non-existent files (development/contributing.md)
+- Corrected all cross-references in documentation
 
 ### Removed
 - Redundant `image_gen.py` symlink from project root (file lives in `.github/skills/*/`)
@@ -34,17 +51,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Version backup functionality
 
 ### Product Catalog
-- Insulated Ski Jacket
-- Thermal Cycling Jacket
-- Lightweight Running Shoes
-- Pro Performance Tee
-- Corporate Training Hoodie
-- Endurance Cycling Shorts
-- All-Weather Base Layer
 - Team Sports Backpack
+- Insulated Ski Jacket
+- Lightweight Running Shoes
+- Endurance Cycling Shorts
+- Thermal Cycling Jacket
+- All-Weather Base Layer
+- Corporate Training Hoodie
+- Summer Pro Performance Tee
 - Snow Trail Gloves
-- Women's Running Tank
-- Women's Performance Leggings
 
 ### Skills
 - `seasonal-changes` - Automated seasonal storefront updates
