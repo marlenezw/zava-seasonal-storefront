@@ -13,7 +13,7 @@ This document outlines the security measures implemented in the Zava Seasonal St
 - Defaults to `False` for security
 - Only enable in development: `export FLASK_DEBUG=true`
 
-**Location**: `server.py:269`
+**Location**: `server.py:348-349`
 
 ### 2. Cross-Site Scripting (XSS) Prevention
 
@@ -49,7 +49,7 @@ This document outlines the security measures implemented in the Zava Seasonal St
   - `top_k` parameter validated (1-50 range)
   - Type checking on numeric parameters
 
-**Location**: `server.py:55-76, 183-201`
+**Location**: `server.py:174-194, 250-264`
 
 ### 4. Security Headers
 
@@ -62,7 +62,7 @@ This document outlines the security measures implemented in the Zava Seasonal St
 - `Referrer-Policy: strict-origin-when-cross-origin` - Controls referrer info
 - `Content-Security-Policy` - Restricts resource loading
 
-**Location**: `server.py:47-58`
+**Location**: `server.py:65-74, 19-32 (CORS)`
 
 ### 5. CORS Configuration
 
@@ -88,7 +88,7 @@ This document outlines the security measures implemented in the Zava Seasonal St
 - Verifies resolved path is within `STOREFRONT_DIR`
 - Already using Flask's safe `send_from_directory()`
 
-**Location**: `server.py:291-312`
+**Location**: `server.py:292-313`
 
 ### 7. Subprocess Security
 
@@ -99,7 +99,7 @@ This document outlines the security measures implemented in the Zava Seasonal St
 - User input validated before being passed to subprocess
 - Agent path is hardcoded and not user-controllable
 
-**Location**: `server.py:69-77`
+**Location**: `server.py:97-105`
 
 ## Security Best Practices
 

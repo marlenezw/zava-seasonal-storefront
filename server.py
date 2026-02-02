@@ -8,6 +8,7 @@ import subprocess
 import sys
 import os
 import re
+import string
 from pathlib import Path
 from flask import Flask, request, Response, jsonify, send_from_directory
 from flask_cors import CORS
@@ -187,7 +188,6 @@ def validate_season_input(season: str) -> tuple[bool, str]:
         return False, "Season name too long (max 100 characters)"
     
     # Allow only alphanumeric, spaces, and common punctuation
-    import string
     allowed_chars = string.ascii_letters + string.digits + " '-"
     if not all(c in allowed_chars for c in season):
         return False, "Season contains invalid characters"
@@ -302,9 +302,9 @@ def serve_static(path):
     
     # Ensure the resolved path is within STOREFRONT_DIR
     try:
-        file_path = file_path.resolve()
-        STOREFRONT_DIR.resolve()
-        if not str(file_path).startswith(str(STOREFRONT_DIR.resolve())):
+        file_path_resolved = file_path.resolve()
+        storefront_resolved = STOREFRONT_DIR.resolve()
+        if not str(file_path_resolved).startswith(str(storefront_resolved)):
             return jsonify({"error": "Invalid path"}), 400
     except (ValueError, OSError):
         return jsonify({"error": "Invalid path"}), 400
