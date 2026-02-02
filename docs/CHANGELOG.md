@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Comprehensive documentation in `docs/` directory
 - Litware Edition Endurance Cycling Shorts (custom product for top customer)
 
+### Fixed
+- GitHub Actions workflow: Added retry logic with exponential backoff to handle Azure Container App race conditions during deployment
+
 ### Removed
 - Redundant `image_gen.py` symlink from project root (file lives in `.github/skills/*/`)
 
