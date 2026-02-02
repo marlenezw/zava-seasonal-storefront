@@ -1,0 +1,23 @@
+{
+  "season": "Summer 2026",
+  "version_name": "summer-2026",
+  "saved_at": "2026-01-30T09:39:57.301483",
+  "files": [
+    "index.html",
+    "styles.css",
+    "app.js",
+    "data/seasonal-config.json",
+    "data/products.json",
+    "data/summer-2026-trends.md",
+    "hero/summer-2026-hero.png",
+    "products/thermal-cycling-jacket.png",
+    "products/corporate-training-hoodie.png",
+    "products/snow-trail-gloves.png",
+    "products/pro-performance-tee.png",
+    "products/endurance-cycling-shorts.png",
+    "products/all-weather-base-layer.png",
+    "products/insulated-ski-jacket.png",
+    "products/team-sports-backpack.png",
+    "products/lightweight-running-shoes.png"
+  ]
+}
