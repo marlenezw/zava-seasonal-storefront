@@ -240,7 +240,7 @@ def status():
 @app.route('/api/search', methods=['POST'])
 def search_products():
     """
-    Semantic search for products.
+    Semantic search for products with text-based fallback.
     
     Request body: { "query": "womens summer clothes", "top_k": 5 }
     Response: { "query": "...", "results": [...] }
@@ -264,21 +264,69 @@ def search_products():
     except (ValueError, TypeError):
         return jsonify({"error": "Invalid top_k parameter"}), 400
     
-    # Import the semantic search skill
+    # Try semantic search first if Azure credentials available
     skill_path = PROJECT_ROOT / ".github" / "skills" / "semantic-search"
     sys.path.insert(0, str(skill_path))
     
     try:
         from agent import search
         results = search(query, top_k=top_k)
+        sys.path.pop(0)
+        
         return jsonify({
             "query": query,
             "results": results
         })
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
-    finally:
-        sys.path.pop(0)
+        # Fallback to simple text-based search
+        if sys.path and str(skill_path) == sys.path[0]:
+            sys.path.pop(0)
+        
+        app.logger.info(f"Semantic search failed: {e}. Using text-based fallback.")
+        
+        # Load products
+        products_path = STOREFRONT_DIR / "data" / "products.json"
+        with open(products_path, 'r') as f:
+            products = json.load(f)
+        
+        # Simple text matching
+        query_lower = query.lower()
+        query_words = [word for word in query_lower.split() if word.strip()]
+        
+        # Handle empty query after splitting
+        if not query_words:
+            return jsonify({
+                "query": query,
+                "results": []
+            })
+        
+        results = []
+        
+        for product in products:
+            score = 0
+            searchable_text = f"{product.get('name', '')} {product.get('category', '')}".lower()
+            
+            # Check if query words appear in product text
+            for word in query_words:
+                if word in searchable_text:
+                    score += 1
+            
+            if score > 0:
+                results.append({
+                    "name": product["name"],
+                    "category": product["category"],
+                    "unitPrice": product["unitPrice"],
+                    "imagePath": product.get("imagePath", ""),
+                    "score": score / len(query_words)  # Normalize score
+                })
+        
+        # Sort by score descending
+        results.sort(key=lambda x: x["score"], reverse=True)
+        
+        return jsonify({
+            "query": query,
+            "results": results[:top_k]
+        })
 
 
 @app.route('/')

@@ -977,3 +977,107 @@ body {
     width: 16px;
     height: 16px;
 }
+
+/* Search Section */
+.search-section {
+    padding: 6rem 2rem 2rem;
+    background: var(--bg-primary);
+    border-bottom: 1px solid rgba(158, 201, 217, 0.1);
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--zava-light-blue);
+    border-radius: 12px;
+    background: var(--zava-slate);
+    color: var(--zava-white);
+    font-size: 1rem;
+    font-family: var(--font-family);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+    border-color: var(--seasonal-accent);
+    background: rgba(24, 61, 76, 0.8);
+    box-shadow: 0 0 0 3px rgba(158, 201, 217, 0.1);
+}
+
+.search-btn {
+    padding: 1rem 2rem;
+    background: var(--zava-light-blue);
+    color: var(--zava-black);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-family);
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    background: var(--seasonal-accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(158, 201, 217, 0.3);
+}
+
+.search-btn:active {
+    transform: translateY(0);
+}
+
+.search-results {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+.search-results.hidden {
+    display: none;
+}
+
+.search-results .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Responsive Search */
+@media (max-width: 768px) {
+    .search-section {
+        padding: 5rem 1rem 1.5rem;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .search-btn {
+        width: 100%;
+    }
+    
+    .search-results {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+}
