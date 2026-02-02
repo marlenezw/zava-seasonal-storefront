@@ -1,40 +1,40 @@
 {
-  "season": "Winter 2026",
-  "lastUpdated": "2026-01-30",
+  "season": "Summer 2026",
+  "lastUpdated": "2026-02-02",
   "hero": {
-    "backgroundImage": "images/hero/winter-2026-hero.png",
-    "badge": "Winter 2026",
+    "backgroundImage": "images/hero/summer-2026-hero.png",
+    "badge": "Summer 2026",
     "headline": "Go Ahead",
-    "subheadline": "Stay warm. Stay smart.",
+    "subheadline": "Peak performance. Unlimited potential.",
     "ctaText": "Shop Collection",
     "ctaLink": "#highlights",
     "featuredProducts": [
-      "Insulated Ski Jacket",
-      "Thermal Cycling Jacket",
-      "Snow Trail Gloves"
+      "Summer Pro Performance Tee",
+      "Endurance Cycling Shorts",
+      "Lightweight Running Shoes"
     ]
   },
   "highlights": {
-    "title": "Winter Essentials",
-    "subtitle": "Performance gear engineered for winter training",
+    "title": "Summer Essentials",
+    "subtitle": "Performance gear engineered for summer training",
     "products": [
-      "Insulated Ski Jacket",
-      "Thermal Cycling Jacket",
-      "Snow Trail Gloves",
-      "Corporate Training Hoodie",
+      "Summer Pro Performance Tee",
+      "Endurance Cycling Shorts",
+      "Lightweight Running Shoes",
+      "Team Sports Backpack",
       "All-Weather Base Layer",
-      "Team Sports Backpack"
+      "Corporate Training Hoodie"
     ],
     "maxProducts": 8,
     "badges": {
-      "Insulated Ski Jacket": "Seasonal Pick",
-      "Thermal Cycling Jacket": "Winter Essential"
+      "Summer Pro Performance Tee": "Seasonal Pick",
+      "Endurance Cycling Shorts": "Summer Essential"
     }
   },
   "theme": {
     "primaryColor": "#0A0C0C",
-    "accentColor": "#A8D5E5",
-    "mood": "cozy",
-    "designNotes": "Seasonal accent #A8D5E5 applied to hero and product images"
+    "accentColor": "#FFD700",
+    "mood": "vibrant",
+    "designNotes": "Seasonal accent #FFD700 applied to hero and product images"
   }
 }

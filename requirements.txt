@@ -2,7 +2,16 @@
 flask==3.0.0
 flask-cors==6.0.2
 gunicorn==22.0.0
+
+# Azure & OpenAI
 azure-identity==1.16.1
 openai==2.16.0
+python-dotenv==1.0.1
+
+# LangChain (required by image_gen.py)
+langchain>=0.3.0
+langchain-openai>=0.3.0
+
+# Other
 pillow==10.3.0
 requests==2.32.5
