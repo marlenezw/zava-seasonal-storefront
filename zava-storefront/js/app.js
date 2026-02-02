@@ -263,9 +263,130 @@ class ZavaStorefront {
         this.updateElement('hero-headline', 'Go Ahead');
         this.updateElement('hero-subheadline', 'Smart Fibers. Infinite Possibilities.');
     }
+
+    async searchProducts(query) {
+        try {
+            const response = await fetch('/api/search', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query, top_k: 12 })
+            });
+            
+            if (!response.ok) {
+                throw new Error('Search request failed');
+            }
+            
+            return await response.json();
+        } catch (error) {
+            console.error('Search error:', error);
+            throw error;
+        }
+    }
+
+    renderSearchResults(products) {
+        const container = document.getElementById('search-results');
+        if (!container) return;
+
+        // Clear existing content
+        container.innerHTML = '';
+        container.classList.remove('hidden');
+
+        if (!products || products.length === 0) {
+            const noResults = document.createElement('p');
+            noResults.className = 'no-results';
+            noResults.textContent = 'No products found. Try a different search term.';
+            container.appendChild(noResults);
+            return;
+        }
+
+        // Create product cards
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            const img = document.createElement('img');
+            img.src = product.imagePath || 'images/products/placeholder.webp';
+            img.alt = product.name;
+            img.className = 'product-image';
+            img.onerror = function() { this.src = 'images/products/placeholder.webp'; };
+            
+            const info = document.createElement('div');
+            info.className = 'product-info';
+            
+            const category = document.createElement('div');
+            category.className = 'product-category';
+            category.textContent = product.category;
+            
+            const name = document.createElement('div');
+            name.className = 'product-name';
+            name.textContent = product.name;
+            
+            const price = document.createElement('div');
+            price.className = 'product-price';
+            price.textContent = `$${product.unitPrice.toFixed(2)}`;
+            
+            const cta = document.createElement('a');
+            cta.href = '#';
+            cta.className = 'product-cta';
+            cta.textContent = 'Quick Shop';
+            
+            info.appendChild(category);
+            info.appendChild(name);
+            info.appendChild(price);
+            info.appendChild(cta);
+            
+            card.appendChild(img);
+            card.appendChild(info);
+            container.appendChild(card);
+        });
+
+        // Scroll to results
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    initSearch() {
+        const input = document.getElementById('search-input');
+        const btn = document.getElementById('search-btn');
+        const results = document.getElementById('search-results');
+
+        if (!input || !btn || !results) {
+            console.error('Search elements not found');
+            return;
+        }
+
+        const performSearch = async () => {
+            const query = input.value.trim();
+            if (!query) {
+                results.classList.add('hidden');
+                return;
+            }
+
+            try {
+                btn.textContent = 'Searching...';
+                btn.disabled = true;
+
+                const data = await this.searchProducts(query);
+                this.renderSearchResults(data.results);
+            } catch (error) {
+                results.classList.remove('hidden');
+                results.innerHTML = '<p class="no-results">Search failed. Please try again.</p>';
+            } finally {
+                btn.textContent = 'Search';
+                btn.disabled = false;
+            }
+        };
+
+        btn.addEventListener('click', performSearch);
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    }
 }
 
 // Initialize on DOM load
 document.addEventListener('DOMContentLoaded', () => {
     window.zavaStorefront = new ZavaStorefront();
+    window.zavaStorefront.initSearch();
 });
