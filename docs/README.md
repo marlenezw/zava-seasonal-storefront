@@ -87,13 +87,9 @@ zava-seasonal-storefront/
 | Light Blue | `#9EC9D9` | Accents, CTAs |
 | White | `#FFFFFF` | Text on dark |
 
-## Contributing
-
-See [Contributing Guide](development/contributing.md) for details.
-
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
+MIT License
 
 ---
 
