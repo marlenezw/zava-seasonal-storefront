@@ -14,4 +14,4 @@ langchain-openai>=0.3.0
 
 # Other
 pillow==10.3.0
-requests==2.32.5
+requests==2.33.0
