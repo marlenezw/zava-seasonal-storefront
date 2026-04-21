@@ -6,7 +6,7 @@ gunicorn==22.0.0
 # Azure & OpenAI
 azure-identity==1.16.1
 openai==2.16.0
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 
 # LangChain (required by image_gen.py)
 langchain>=0.3.0
